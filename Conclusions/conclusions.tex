@@ -1,0 +1,46 @@
+\chapter{Conclusion}
+\label{chap:conclusion}
+
+\section{Summary of the work}
+\label{sec:concl-summary}
+
+The always-on cognitive architecture of \citet{Pasquali2025AlwaysOn,Pasquali2026ISEED} perceives continuously, segments experience into episodes and recognises the social character of a room, building ontogenetic knowledge from the robot's own history. This thesis proposed additional components for it: an embodied behaviour architecture on which a motivational state or an internal drive can act on eligibility, executive policy and dialogue. Two values were installed on it. A social state is designed to keep the robot socially embedded by steering each relationship from introduction to greeting to conversation. A synthetic orexigenic drive depletes over time and with each social act, and the distance of its energy level from the preferred range makes an event matter to the robot. Together they close, in minimal form, a loop from what the robot recognises and needs to what it does and learns, the step the programme sets next. An eight-day office deployment with twelve participants tested that loop.
+
+\section{Considerations about the research questions}
+\label{sec:concl-questions}
+
+The main research question was whether a social robot's energy maintenance can become part of a social exchange with humans. The four research questions each covered one pillar of the answer, and the deployment gives a partial yes, set out after the four.
+
+The drive performed the functions classical homeostasis requires (RQ1): monitoring ran whether or not anyone interacted with the robot, deficit detection was exact at both thresholds, and interaction progression reorganised once the Starving threshold was crossed.
+
+Feeding was more frequent under deficit in both phases, but recovery was not reliable after every request (RQ2). Caregivers scaled meal size to the deficit and every observed entry into Starving was resolved through feeding, yet \CoreStarvingOnsetUnfed{} of the \CoreStarvingInteractions{} interactions beginning in critical deficit went unfed, and the longest depletions came when no interaction was logged.
+
+Regulatory memory encoded attributed outcomes exactly and expressed them in the eligibility threshold, lowering it for caregivers who had fed the robot and raising it in the one case of negative affinity (RQ3).
+
+The drive made the robot's need actionable, but the ratings give no evidence that it made the need credible (RQ4). Mean hunger ratings were below the midpoint for naturalness and genuineness and above it for helping motivation, although none differed significantly from the midpoint after correction. Written accounts identified repetitive, poorly timed requests and a non-verbal manner that did not seem to change. Participants still leaned toward liking the robot and rated it benign, and \CoreCustomPartOfEnvironmentAgreement{} of \CoreCohortN{} felt it belonged to the office.
+
+Taken together, then, people did take part in the robot's energy maintenance. They fed it more often when it was hungry, sized the meal to the deficit, and every observed entry into Starving ended in a meal. The exchange was not dependable, though: \CoreStarvingOnsetUnfed{} of the \CoreStarvingInteractions{} interactions that began in critical deficit went unfed, and the ratings give no evidence that participants found the requests credible. Within one office and twelve participants, energy maintenance became part of a social exchange, but only partly, and the exchange was only as good as the robot's timing and manner of asking.
+
+\section{Contribution and broader impact}
+\label{sec:concl-contribution}
+
+The architectural contribution is a behaviour layer through which internal values can act inside the always-on loop while the modules beneath it keep their interfaces, together with verification, through the orexigenic drive, that it works as specified. What generalises is the gating pathway: a thresholded scalar variable can set executive policy directly and, through the affinity it produces, shift eligibility for later approaches.
+
+The empirical contribution is that effectiveness and credibility, measured separately in the same deployment, diverged in an exploratory comparison. A drive can work as designed and still not be read as genuine by the people whose cooperation it depends on. Within the limits of twelve respondents, this suggests that work on artificial motivation should measure regulatory effectiveness and interpretive credibility as separate endpoints.
+
+For robots that must ask for help, the absence of hunger expression in prosody and head motion is one plausible contributor to this credibility gap (Section~\ref{sec:disc-central-finding}), and it requires controlled evaluation.
+
+For social robotics more broadly, the deployment offers initial support for the autonomy argument of Section~\ref{sec:intro-homeostasis-drive}. Caregivers sized their help to the robot's need, yet some respondents objected to requests that arrived at the wrong moment, so the timing and size of a request belong to the design problem.
+
+\section{Future work}
+\label{sec:concl-future-work}
+
+The larger step is to close the cognitive loops, so that the agent decides how to act from the perceived context, its past experience and its values. Here the policy is designed, not learned. The recognised context, which the always-on memory already produces as lively and calm labels, is the next signal to install on the same behaviour layer.
+
+On the behaviour side, a transformer-based policy can treat control as sequence modelling: it predicts the next action from past states and actions, given a target return \citep{Chen2021DecisionTransformer}. The deployment logs already hold such sequences (hunger state, social state, candidate person, action and resource outcome), with drive reduction as the natural return. A model trained on them could replace the hand-set priority weights and the designed policy, while the fixed Starving override stays as a safety floor. The same learning could set the drive's own preferred range and action costs from experience, which would complete the causal grounding that the drive meets only in part (Section~\ref{sec:disc-loop-closure}).
+
+The limitations of Sections~\ref{sec:disc-loop-closure} and~\ref{sec:disc-identification} set the most immediate work. On the robot's side, hunger should reach prosody and head motion, and requests should change with severity instead of repeating the same wording. The drive could also become allostatic: the temporal expectation of the always-on memory could forecast depletion against who is likely to be present, so that the robot asks for food before the room empties.
+
+On the study's side, days with the drive switched off but with action costs and resource logging kept, a neutral-affinity condition, and a fresh cohort or a counterbalanced phase order would separate hunger expression from carried-over roles, time of day and caregiver availability. Longer deployments at several sites, with robot-naive participants, would show whether the findings hold beyond one office.
+
+A second drive, such as the curiosity or fatigue mentioned in Section~\ref{sec:intro-embodied-behaviour-architecture}, would then show whether another need can enter the behaviour layer through the same interfaces as hunger, and how two needs compete for action \citep{Rosado2022DriveCompetition}.

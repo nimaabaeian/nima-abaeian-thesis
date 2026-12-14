@@ -1,0 +1,23 @@
+\makeatletter
+\begingroup
+% Compact heading for this chapter only, so that Figure C.1 shares the page with the text.
+\def\@makechapterhead#1{\vspace*{-20\p@}{\parindent\z@\raggedright\normalfont
+  \huge\bfseries \@chapapp\space \thechapter\par\nobreak\vskip 10\p@
+  \Huge\bfseries #1\par\nobreak\vskip 20\p@}}
+\chapter{Feeding Model Terms}
+\endgroup
+\makeatother
+\label{app:feeding-model}
+
+Figure~\ref{fig:results-feeding-model} summarises the mixed-effects logistic model of Equation~\ref{eq:feeding-glmm} by its predicted probabilities and deficit odds ratios. The figure below shows the whole fit, including the random intercepts that summary averages over.
+
+The random-intercept standard deviations were \CoreModelIdentitySD{} on the log-odds scale for identity (95\% credible interval \CoreModelIdentitySDLow{}--\CoreModelIdentitySDHigh{}) and \CoreModelRunSD{} for run (\CoreModelRunSDLow{}--\CoreModelRunSDHigh{}). People differed more than days did, and both intervals are broad. Figure~\ref{fig:results-feeding-glmm} shows where that spread comes from. Most identity intercepts straddle zero. One person (P06) feeds more than average, with an interval that just clears zero, and the lowest intercepts (P03 and P11) lean the other way without clearly leaving it. People with only two to four interactions are pulled toward zero (partial pooling). The run intercepts all sit close to zero, so no single deployment day drives the deficit association. With \CoreModelIdentities{} participants and \CoreModelRuns{} runs these spreads are imprecise and are not meant to rank people.
+
+Sampling produced no divergent transitions, all $\hat R$ values were at most \CoreModelMaxRhat{}, and the minimum bulk effective sample size was \CoreModelMinESS{}. The posterior predictive 95\% interval of \CoreModelPPFeedingLow{}--\CoreModelPPFeedingHigh{} feeding interactions contained the \CoreModelObservedFeeding{} observed among the retained records.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\textwidth,height=0.30\textheight,keepaspectratio]{Results/Figures/feeding-glmm-terms.png}
+    \caption[Posterior terms of the feeding model.]{The fitted terms of Equation~\ref{eq:feeding-glmm}, estimated from the \CoreModelN{} named interactions. Dots are posterior medians, thick and thin bars 50\% and 95\% credible intervals, and dashed lines mark no effect. Panel A gives the fixed effects in log-odds. Panel B turns them into the deficit-to-Full odds ratios also given in Figure~\ref{fig:results-feeding-model}, together with their Phase~2-to-Phase~1 ratio. Panels C and D show how far each named identity and each deployment day departs from the average.}
+    \label{fig:results-feeding-glmm}
+\end{figure}
